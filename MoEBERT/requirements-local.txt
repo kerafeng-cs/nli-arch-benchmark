@@ -1,0 +1,19 @@
+certifi==2026.11.20
+charset-normalizer==3.5.3
+click==8.1.8
+colorama==0.4.6
+filelock==3.19.1
+idna==3.20
+joblib==1.5.3
+numpy==1.21.6
+packaging==21.0
+pyparsing==3.3.3
+regex==2026.1.15
+requests==2.32.5
+sacremoses==0.2.0
+tokenizers==0.10.3
+torch==1.9.0
+tqdm==4.70.1
+-e git+https://github.com/kerafeng-cs/nli-arch-benchmark.git@4a50f1d49278e019fe54e10f7c60c5741148b69e#egg=transformers&subdirectory=moebert
+typing_extensions==4.16.0
+urllib3==2.6.3
