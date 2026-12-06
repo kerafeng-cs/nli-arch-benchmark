@@ -1,0 +1,25 @@
+# DeBERTa-base v1 (He et al., ICLR 2021). Siêu tham số chọn trong lưới Table 9.
+# Task: QNLI
+model:
+  name: deberta
+  type: hf
+  checkpoint: microsoft/deberta-base
+  local_dir: models/deberta-base
+  kwargs:
+    cls_dropout: 0.1      # dropout lớp phân loại (Table 9: {0, 0.1, 0.15})
+task: qnli
+seeds: [11, 22, 33]
+save_model_seeds: [11]     # checkpoint seed 11: teacher (BERT), demo, đo chi phí
+train:
+  lr: 2.0e-5
+  batch_size: 32         # batch hiệu dụng
+  grad_accum: 2          # per-device batch = batch_size / grad_accum
+  epochs: 3
+  warmup_ratio: 0.0
+  warmup_steps: 500        # > 0 thì ghi đè warmup_ratio
+  weight_decay: 0.01
+  adam_epsilon: 1.0e-6
+  max_len: 256
+  pad_to_max_length: false
+  eval_batch_size: 64
+  fp16: true

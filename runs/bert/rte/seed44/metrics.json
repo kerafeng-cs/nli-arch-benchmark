@@ -1,0 +1,22 @@
+{
+  "model": "bert",
+  "task": "rte",
+  "seed": 44,
+  "lr": 5e-05,
+  "epochs": 5.0,
+  "batch_size": 16,
+  "max_len": 256,
+  "pad_to_max_length": false,
+  "fp16": true,
+  "n_train": 2241,
+  "n_dev": 249,
+  "n_params": 109483778,
+  "train_runtime_s": 95.8541,
+  "train_samples_per_second": 116.896,
+  "train_loss": 0.33300343299588414,
+  "peak_mem_train_gb": 3.0074596405029297,
+  "gpu": "Tesla T4",
+  "dev_acc": 72.69076305220884,
+  "test_acc": 71.11913357400722,
+  "wall_time_s": 98.44832062721252
+}

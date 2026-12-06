@@ -1,0 +1,50 @@
+model:
+  name: fnet
+  type: hf
+  checkpoint: google/fnet-base
+  local_dir: models/fnet-base
+task: rte
+seeds:
+- 11
+- 22
+- 33
+- 44
+- 55
+save_model_seeds:
+- 11
+train:
+  lr: null
+  lr_grid:
+  - 2.0e-05
+  - 5.0e-05
+  - 0.0001
+  batch_size: 16
+  grad_accum: 1
+  epochs: 5.0
+  warmup_ratio: 0.1
+  warmup_steps: 0
+  weight_decay: 0.01
+  adam_epsilon: 1.0e-08
+  max_len: 512
+  pad_to_max_length: true
+  eval_batch_size: 32
+  fp16: true
+config_path: configs/fnet_rte.yaml
+applied:
+  seed: 55
+  lr: 0.0001
+  epochs: 5.0
+  train_subset: null
+  max_steps: -1
+common:
+  split_seed: 2026
+  dev_fraction:
+    rte: 0.1
+    qnli: 0.05
+    mnli: 0.05
+  mnli_train_subset: null
+  data_dir: data
+  models_dir: models
+  splits_dir: splits
+  runs_dir: runs
+  results_dir: results
