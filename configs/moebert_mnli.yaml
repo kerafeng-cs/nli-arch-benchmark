@@ -1,0 +1,31 @@
+# MoEBERT (Zuo et al., NAACL 2022), nhóm cài lại theo paper. Siêu tham số theo Table 7, quy về 1 GPU.
+# Task: MNLI
+model:
+  name: moebert
+  type: moebert
+task: mnli
+seeds: [11]
+save_model_seeds: [11]     # checkpoint seed 11: teacher (BERT), demo, đo chi phí
+train:
+  lr: 5.0e-5
+  batch_size: 64         # batch hiệu dụng
+  grad_accum: 2          # per-device batch = batch_size / grad_accum
+  epochs: 5
+  warmup_ratio: 0.0
+  warmup_steps: 0        # > 0 thì ghi đè warmup_ratio
+  weight_decay: 0.0
+  adam_epsilon: 1.0e-8
+  max_len: 128
+  pad_to_max_length: false
+  eval_batch_size: 64
+  fp16: true
+moebert:
+  teacher: runs/bert/{task}/seed11/model   # BERT-base đã fine-tune ở Phase 1
+  num_experts: 4
+  expert_dim: 768         # 3072 / 4
+  share: 512              # số neuron quan trọng nhất dùng chung cho mọi expert
+  expert_dropout: 0.1
+  hash_seed: 0            # bảng hash token -> expert cố định, giống nhau giữa các seed
+  distill_lambda: 5.0     # Table 7
+  importance_batch_size: 32
+  importance_max_samples: null   # null = toàn bộ train (như paper)

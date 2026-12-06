@@ -1,0 +1,23 @@
+# BERT-base (baseline). Checkpoint seed 11 là teacher của MoEBERT.
+# Task: MNLI
+model:
+  name: bert
+  type: hf
+  checkpoint: bert-base-uncased
+  local_dir: models/bert-base-uncased
+task: mnli
+seeds: [11]
+save_model_seeds: [11]     # checkpoint seed 11: teacher (BERT), demo, đo chi phí
+train:
+  lr: 2.0e-5
+  batch_size: 32         # batch hiệu dụng
+  grad_accum: 1          # per-device batch = batch_size / grad_accum
+  epochs: 3
+  warmup_ratio: 0.06
+  warmup_steps: 0        # > 0 thì ghi đè warmup_ratio
+  weight_decay: 0.01
+  adam_epsilon: 1.0e-8
+  max_len: 128
+  pad_to_max_length: false
+  eval_batch_size: 64
+  fp16: true

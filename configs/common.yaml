@@ -1,0 +1,13 @@
+# Cấu hình dùng chung cho mọi mô hình. Đổi ở đây là đổi cho cả 4 mô hình, giữ so sánh công bằng.
+split_seed: 2026          # seed tách dev nội bộ và tập con
+dev_fraction:             # tỉ lệ train gốc tách ra làm dev nội bộ (chọn LR, theo dõi)
+  rte: 0.10
+  qnli: 0.05
+  mnli: 0.05
+# Phase 0: nếu full MNLI quá chậm, đặt 100000 -> mọi mô hình train trên cùng 100k mẫu.
+mnli_train_subset: null
+data_dir: data
+models_dir: models
+splits_dir: splits
+runs_dir: runs
+results_dir: results

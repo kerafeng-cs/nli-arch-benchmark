@@ -1,0 +1,5 @@
+pattern,n,pct
+bert:đúng fnet:đúng,6996,71.28
+bert:đúng fnet:sai,1262,12.86
+bert:sai fnet:sai,1032,10.51
+bert:sai fnet:đúng,525,5.35

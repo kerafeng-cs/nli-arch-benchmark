@@ -1,0 +1,17 @@
+# môi trường
+.venv/
+__pycache__/
+*.pyc
+uv.lock.bak
+
+# dữ liệu và checkpoint tải về (lớn, không commit)
+models/
+data/
+third_party/MoEBERT/
+
+# kết quả nặng: checkpoint và file trung gian
+runs/**/model/
+runs/**/_trainer/
+runs/**/*.pt
+
+# giữ lại: splits/, runs/**/metrics.json, runs/**/predictions/, results/

@@ -1,0 +1,21 @@
+{
+  "model": "fnet",
+  "task": "rte",
+  "seed": 11,
+  "lr": 0.0001,
+  "epochs": 5.0,
+  "batch_size": 16,
+  "max_len": 512,
+  "pad_to_max_length": true,
+  "fp16": true,
+  "n_train": 2241,
+  "n_dev": 249,
+  "n_params": 82862594,
+  "train_runtime_s": 324.1315,
+  "train_samples_per_second": 34.569,
+  "train_loss": 0.4522861658258641,
+  "peak_mem_train_gb": 6.635250568389893,
+  "gpu": "Tesla T4",
+  "dev_acc": 66.26506024096386,
+  "wall_time_s": 327.82644724845886
+}
