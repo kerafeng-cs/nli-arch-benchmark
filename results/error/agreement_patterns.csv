@@ -1,5 +1,9 @@
 pattern,n,pct
-bert:đúng fnet:đúng,6996,71.28
-bert:đúng fnet:sai,1262,12.86
-bert:sai fnet:sai,1032,10.51
-bert:sai fnet:đúng,525,5.35
+bert:đúng deberta:đúng fnet:đúng,6793,69.21
+bert:đúng deberta:đúng fnet:sai,1110,11.31
+bert:sai deberta:sai fnet:sai,586,5.97
+bert:sai deberta:đúng fnet:sai,446,4.54
+bert:sai deberta:đúng fnet:đúng,333,3.39
+bert:đúng deberta:sai fnet:đúng,203,2.07
+bert:sai deberta:sai fnet:đúng,192,1.96
+bert:đúng deberta:sai fnet:sai,152,1.55

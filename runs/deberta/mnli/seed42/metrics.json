@@ -1,0 +1,18 @@
+{
+  "model": "deberta",
+  "task": "mnli",
+  "seed": 42,
+  "lr": 3e-05,
+  "epochs": 3.0,
+  "batch_size": 64,
+  "max_len": 256,
+  "pad_to_max_length": false,
+  "fp16": true,
+  "n_train": 392702,
+  "n_params": 139194627,
+  "train_runtime_s": 23369.5,
+  "gpu": "Tesla T4",
+  "test_m_acc": 88.45644421803362,
+  "test_mm_acc": 88.43572009764036,
+  "note": "Dùng lại lần fine-tune bằng script riêng (run_experiment.py, cấu hình paper gốc mnli.sh base: lr 3e-5, batch 64, max_len 256, seed 42). KHÁC configs/deberta_mnli.yaml của framework (lr 2e-5, batch 32, max_len 128, seed 11). Không chạy lại; accuracy quy về phần trăm."
+}

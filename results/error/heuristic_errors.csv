@@ -1,3 +1,4 @@
 model,"P(đoán C | có phủ định, gold≠C) %","P(đoán C | không phủ định, gold≠C) %",n_neg,"P(đoán E | overlap≥0.8, gold≠E) %","P(đoán E | overlap<0.8, gold≠E) %",n_high_overlap
 bert,11.21,6.58,937,11.82,5.1,296
+deberta,7.68,4.15,937,6.08,4.19,296
 fnet,17.29,8.77,937,23.99,10.5,296

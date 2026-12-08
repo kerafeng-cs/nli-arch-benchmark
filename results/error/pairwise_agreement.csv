@@ -1,3 +1,4 @@
-model,bert,fnet
-bert,100.0,79.96
-fnet,79.96,100.0
+model,bert,deberta,fnet
+bert,100.0,87.65,79.96
+deberta,87.65,100.0,78.5
+fnet,79.96,78.5,100.0

@@ -1,0 +1,30 @@
+model:
+  name: deberta
+  type: hf
+  checkpoint: microsoft/deberta-base
+  local_dir: models/deberta-base
+  kwargs:
+    cls_dropout: 0.1
+task: mnli
+seeds:
+- 42
+save_model_seeds:
+- 42
+train:
+  lr: 3.0e-05
+  batch_size: 64
+  grad_accum: 2
+  epochs: 3
+  warmup_ratio: 0.0
+  warmup_steps: 1000
+  weight_decay: 0.01
+  adam_epsilon: 1.0e-06
+  max_len: 256
+  pad_to_max_length: false
+  eval_batch_size: 128
+  fp16: true
+source: standalone run_experiment.py (mnli.sh base)
+note: 'Dùng lại lần fine-tune bằng script riêng (run_experiment.py, cấu hình paper
+  gốc mnli.sh base: lr 3e-5, batch 64, max_len 256, seed 42). KHÁC configs/deberta_mnli.yaml
+  của framework (lr 2e-5, batch 32, max_len 128, seed 11). Không chạy lại; accuracy
+  quy về phần trăm.'

@@ -8,6 +8,8 @@
 | bert | MNLI-m | 84.14 (n=1) | 84.0 | 0.14 | FNet Table 2 (tốt nhất nhiều lần) |
 | bert | MNLI-mm | 84.65 (n=1) | 84.4 | 0.25 | MoEBERT Table 1 (TB 3 lần) |
 | bert | MNLI-mm | 84.65 (n=1) | 81.0 | 3.65 | FNet Table 2 (tốt nhất nhiều lần) |
+| deberta | MNLI-m | 88.46 (n=1) | 88.8 | -0.34 | DeBERTa Table 3 (TB 5 seed) |
+| deberta | MNLI-mm | 88.44 (n=1) | 88.5 | -0.06 | DeBERTa Table 3 (TB 5 seed) |
 | fnet | RTE | 54.87 ± 5.16 (n=5) | 63.0 | -8.13 | FNet Table 2 (tốt nhất nhiều lần) |
 | fnet | QNLI | 83.18 ± 0.60 (n=3) | 80.0 | 3.18 | FNet Table 2 (tốt nhất nhiều lần) |
 | fnet | MNLI-m | 76.63 (n=1) | 72.0 | 4.63 | FNet Table 2 (tốt nhất nhiều lần) |
