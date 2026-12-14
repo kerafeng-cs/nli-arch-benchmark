@@ -1,0 +1,52 @@
+model:
+  name: moebert
+  type: moebert
+task: qnli
+seeds:
+- 11
+- 22
+- 33
+save_model_seeds:
+- 11
+train:
+  lr: 2.0e-05
+  batch_size: 32
+  grad_accum: 2
+  epochs: 5.0
+  warmup_ratio: 0.0
+  warmup_steps: 0
+  weight_decay: 0.0
+  adam_epsilon: 1.0e-08
+  max_len: 256
+  pad_to_max_length: false
+  eval_batch_size: 64
+  fp16: true
+moebert:
+  teacher: runs/bert/{task}/seed11/model
+  num_experts: 4
+  expert_dim: 768
+  share: 512
+  expert_dropout: 0.1
+  hash_seed: 0
+  distill_lambda: 2.0
+  importance_batch_size: 32
+  importance_max_samples: null
+config_path: configs/moebert_qnli.yaml
+applied:
+  seed: 33
+  lr: 2.0e-05
+  epochs: 5.0
+  train_subset: null
+  max_steps: -1
+common:
+  split_seed: 2026
+  dev_fraction:
+    rte: 0.1
+    qnli: 0.05
+    mnli: 0.05
+  mnli_train_subset: null
+  data_dir: data
+  models_dir: models
+  splits_dir: splits
+  runs_dir: runs
+  results_dir: results
