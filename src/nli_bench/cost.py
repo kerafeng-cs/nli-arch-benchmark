@@ -88,8 +88,16 @@ def count_flops(model, tokenizer, seq_len: int, device) -> dict[str, Any]:
 
     inputs = synthetic_inputs(tokenizer, model, seq_len, 1, device)
     counter = FlopCounterMode(display=False)
-    with torch.no_grad(), counter:
-        model(**inputs)
+    # Tắt requires_grad khi đếm: với DeBERTa, FlopCounterMode (module_tracker) gặp view của tham số tạo trong
+    # no_grad (rel_embeddings) và báo "Expected gradient function to be set". Bật lại sau khi đếm.
+    req = [p.requires_grad for p in model.parameters()]
+    model.requires_grad_(False)
+    try:
+        with torch.no_grad(), counter:
+            model(**inputs)
+    finally:
+        for p_, r in zip(model.parameters(), req):
+            p_.requires_grad_(r)
     total = counter.get_total_flops()
     ops = counter.get_flop_counts().get("Global", {})
     fft_counted = any("fft" in str(op) for op in ops)

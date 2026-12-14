@@ -20,6 +20,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import re
 from pathlib import Path
 from typing import Any, Callable
@@ -198,6 +199,10 @@ def pareto_front(points: list[tuple[str, float, float]]) -> list[str]:
 
 
 def tradeoff_plot(acc: pd.DataFrame, cost: pd.DataFrame, out_path: Path) -> list[str] | None:
+    # Kernel Jupyter (Kaggle/Colab) đặt MPLBACKEND=module://matplotlib_inline..., venv của uv không có gói đó
+    # -> matplotlib lỗi ngay khi import. Bỏ biến này để dùng backend Agg.
+    if os.environ.get("MPLBACKEND", "").startswith("module://"):
+        os.environ.pop("MPLBACKEND")
     import matplotlib
 
     matplotlib.use("Agg")
