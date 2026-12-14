@@ -1,9 +1,17 @@
 pattern,n,pct
-bert:đúng fnet:đúng moebert:đúng,6843,69.72
-bert:đúng fnet:sai moebert:đúng,1084,11.04
-bert:sai fnet:sai moebert:sai,888,9.05
-bert:sai fnet:đúng moebert:sai,348,3.55
-bert:đúng fnet:sai moebert:sai,178,1.81
-bert:sai fnet:đúng moebert:đúng,177,1.8
-bert:đúng fnet:đúng moebert:sai,153,1.56
-bert:sai fnet:sai moebert:đúng,144,1.47
+bert:đúng deberta:đúng fnet:đúng moebert:đúng,6673,67.99
+bert:đúng deberta:đúng fnet:sai moebert:đúng,974,9.92
+bert:sai deberta:sai fnet:sai moebert:sai,533,5.43
+bert:sai deberta:đúng fnet:sai moebert:sai,355,3.62
+bert:sai deberta:đúng fnet:đúng moebert:sai,202,2.06
+bert:đúng deberta:sai fnet:đúng moebert:đúng,170,1.73
+bert:sai deberta:sai fnet:đúng moebert:sai,146,1.49
+bert:sai deberta:đúng fnet:đúng moebert:đúng,134,1.37
+bert:đúng deberta:đúng fnet:sai moebert:sai,123,1.25
+bert:đúng deberta:đúng fnet:đúng moebert:sai,120,1.22
+bert:đúng deberta:sai fnet:sai moebert:đúng,110,1.12
+bert:sai deberta:đúng fnet:sai moebert:đúng,102,1.04
+bert:đúng deberta:sai fnet:sai moebert:sai,55,0.56
+bert:sai deberta:sai fnet:đúng moebert:đúng,43,0.44
+bert:sai deberta:sai fnet:sai moebert:đúng,42,0.43
+bert:đúng deberta:sai fnet:đúng moebert:sai,33,0.34
