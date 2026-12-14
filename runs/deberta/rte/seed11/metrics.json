@@ -1,0 +1,23 @@
+{
+  "model": "deberta",
+  "task": "rte",
+  "seed": 11,
+  "lr": 1.5e-05,
+  "epochs": 6.0,
+  "batch_size": 16,
+  "max_len": 256,
+  "pad_to_max_length": false,
+  "fp16": true,
+  "n_train": 2241,
+  "n_dev": 249,
+  "n_params": 139193858,
+  "train_runtime_s": 232.2474,
+  "train_samples_per_second": 57.895,
+  "train_loss": 0.3936677091792402,
+  "peak_mem_train_gb": 6.509425640106201,
+  "gpu": "Tesla T4",
+  "dev_acc": 78.3132530120482,
+  "test_acc": 77.6173285198556,
+  "model_dir": "/kaggle/working/nli-arch-benchmark/runs/deberta/rte/seed11/model",
+  "wall_time_s": 238.03767037391663
+}

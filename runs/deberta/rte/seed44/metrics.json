@@ -1,0 +1,22 @@
+{
+  "model": "deberta",
+  "task": "rte",
+  "seed": 44,
+  "lr": 1.5e-05,
+  "epochs": 6.0,
+  "batch_size": 16,
+  "max_len": 256,
+  "pad_to_max_length": false,
+  "fp16": true,
+  "n_train": 2241,
+  "n_dev": 249,
+  "n_params": 139193858,
+  "train_runtime_s": 232.1144,
+  "train_samples_per_second": 57.928,
+  "train_loss": 0.3840625494648097,
+  "peak_mem_train_gb": 6.516467571258545,
+  "gpu": "Tesla T4",
+  "dev_acc": 77.91164658634538,
+  "test_acc": 78.33935018050542,
+  "wall_time_s": 236.99812817573547
+}
