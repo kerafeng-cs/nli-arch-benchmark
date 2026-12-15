@@ -1,0 +1,3 @@
+model,bert,fnet
+bert,100.0,79.96
+fnet,79.96,100.0

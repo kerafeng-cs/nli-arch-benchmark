@@ -1,0 +1,23 @@
+{
+  "model": "bert",
+  "task": "rte",
+  "seed": 11,
+  "lr": 5e-05,
+  "epochs": 5.0,
+  "batch_size": 16,
+  "max_len": 256,
+  "pad_to_max_length": false,
+  "fp16": true,
+  "n_train": 2241,
+  "n_dev": 249,
+  "n_params": 109483778,
+  "train_runtime_s": 96.0328,
+  "train_samples_per_second": 116.679,
+  "train_loss": 0.39964281785572675,
+  "peak_mem_train_gb": 3.013845443725586,
+  "gpu": "Tesla T4",
+  "dev_acc": 66.26506024096386,
+  "test_acc": 68.59205776173285,
+  "model_dir": "/kaggle/working/nli-arch-benchmark/runs/bert/rte/seed11/model",
+  "wall_time_s": 99.33237671852112
+}

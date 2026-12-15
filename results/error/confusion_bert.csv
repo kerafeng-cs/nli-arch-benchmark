@@ -1,0 +1,4 @@
+,pred_entailment,pred_neutral,pred_contradiction
+gold_entailment,2881,433,165
+gold_neutral,208,2602,313
+gold_contradiction,135,303,2775

@@ -1,0 +1,44 @@
+model:
+  name: bert
+  type: hf
+  checkpoint: bert-base-uncased
+  local_dir: models/bert-base-uncased
+task: qnli
+seeds:
+- 11
+- 22
+- 33
+save_model_seeds:
+- 11
+train:
+  lr: 2.0e-05
+  batch_size: 32
+  grad_accum: 1
+  epochs: 3.0
+  warmup_ratio: 0.06
+  warmup_steps: 0
+  weight_decay: 0.01
+  adam_epsilon: 1.0e-08
+  max_len: 256
+  pad_to_max_length: false
+  eval_batch_size: 64
+  fp16: true
+config_path: configs/bert_qnli.yaml
+applied:
+  seed: 11
+  lr: 2.0e-05
+  epochs: 3.0
+  train_subset: null
+  max_steps: -1
+common:
+  split_seed: 2026
+  dev_fraction:
+    rte: 0.1
+    qnli: 0.05
+    mnli: 0.05
+  mnli_train_subset: null
+  data_dir: data
+  models_dir: models
+  splits_dir: splits
+  runs_dir: runs
+  results_dir: results
