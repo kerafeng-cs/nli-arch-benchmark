@@ -1,0 +1,6 @@
+﻿group,name,RTE,QNLI,MNLI-m,MNLI-mm,total,bert_also_wrong,bert_right
+1,Ý nghĩa từ và diễn đạt,6,10,11,8,35,13,22
+2,Vai trò và quan hệ,8,8,2,3,21,9,12
+3,Logic và phạm vi,3,2,7,10,22,16,6
+4,Chi tiết không có căn cứ trong tiền đề,7,7,6,5,25,5,20
+5,Suy luận gián tiếp hoặc kiến thức thường thức,6,3,4,4,17,8,9

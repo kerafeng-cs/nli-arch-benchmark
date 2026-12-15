@@ -1,0 +1,17 @@
+﻿set,model,check,condition,hits,n,pct
+MNLI-m,fnet,nhãn thật khác C nhưng đoán C,có phủ định,162,937,17.29
+MNLI-m,fnet,nhãn thật khác C nhưng đoán C,không phủ định,497,5665,8.77
+MNLI-m,fnet,nhãn thật khác E nhưng đoán E,"trùng từ ≥ 0,8",71,296,23.99
+MNLI-m,fnet,nhãn thật khác E nhưng đoán E,"trùng từ < 0,8",634,6040,10.5
+MNLI-m,bert,nhãn thật khác C nhưng đoán C,có phủ định,105,937,11.21
+MNLI-m,bert,nhãn thật khác C nhưng đoán C,không phủ định,373,5665,6.58
+MNLI-m,bert,nhãn thật khác E nhưng đoán E,"trùng từ ≥ 0,8",35,296,11.82
+MNLI-m,bert,nhãn thật khác E nhưng đoán E,"trùng từ < 0,8",308,6040,5.1
+MNLI-mm,fnet,nhãn thật khác C nhưng đoán C,có phủ định,135,796,16.96
+MNLI-mm,fnet,nhãn thật khác C nhưng đoán C,không phủ định,489,5796,8.44
+MNLI-mm,fnet,nhãn thật khác E nhưng đoán E,"trùng từ ≥ 0,8",71,297,23.91
+MNLI-mm,fnet,nhãn thật khác E nhưng đoán E,"trùng từ < 0,8",692,6072,11.4
+MNLI-mm,bert,nhãn thật khác C nhưng đoán C,có phủ định,86,796,10.8
+MNLI-mm,bert,nhãn thật khác C nhưng đoán C,không phủ định,299,5796,5.16
+MNLI-mm,bert,nhãn thật khác E nhưng đoán E,"trùng từ ≥ 0,8",41,297,13.8
+MNLI-mm,bert,nhãn thật khác E nhưng đoán E,"trùng từ < 0,8",354,6072,5.83

@@ -1,0 +1,7 @@
+﻿model,task,n_seeds,n_params,train_runtime_s_mean,train_runtime_s_std,peak_vram_gib_mean,train_samples_per_s_mean,max_len,batch_size,epochs,n_train
+fnet,rte,5,82862594,324.4,0.31,6.64,34.54,512,16,5.0,2241
+fnet,qnli,3,82862594,8891.31,354.97,6.93,33.61,512,32,3.0,99506
+fnet,mnli,1,82863363,33601.75,,6.93,33.31,512,32,3.0,373067
+bert,rte,5,109483778,95.69,0.27,3.01,117.1,256,16,5.0,2241
+bert,qnli,3,109483778,1442.89,2.39,4.58,206.89,256,32,3.0,99506
+bert,mnli,1,109484547,4899.59,,3.0,228.43,128,32,3.0,373067
