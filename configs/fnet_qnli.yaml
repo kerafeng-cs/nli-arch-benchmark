@@ -1,0 +1,27 @@
+# FNet-base (Lee-Thorp et al., NAACL 2022). Không có attention mask -> pad cố định 512 như lúc pretrain.
+# Task: QNLI
+model:
+  name: fnet
+  type: hf
+  checkpoint: google/fnet-base
+  local_dir: models/fnet-base
+task: qnli
+seeds: [11, 22, 33]
+save_model_seeds: [11]     # checkpoint seed 11: teacher (BERT), demo, đo chi phí
+train:
+  lr: null   # null = dò LR trên lr_grid (seed 11, dev nội bộ) khi chạy nli-sweep
+  lr_grid: [2.0e-5, 5.0e-5, 1.0e-4]
+  batch_size: 32         # batch hiệu dụng
+  grad_accum: 2          # per-device batch = batch_size / grad_accum
+  epochs: 3
+  warmup_ratio: 0.06
+  warmup_steps: 0        # > 0 thì ghi đè warmup_ratio
+  weight_decay: 0.01
+  adam_epsilon: 1.0e-8
+  max_len: 512
+  pad_to_max_length: true
+  eval_batch_size: 32
+  fp16: true
+lr_search:            # dò LR rẻ: tập con train, 1 epoch
+  train_subset: 20000
+  epochs: 1
