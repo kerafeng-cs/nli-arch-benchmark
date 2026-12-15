@@ -9,7 +9,7 @@ task: mnli
 seeds: [11]
 save_model_seeds: [11]     # checkpoint seed 11: teacher (BERT), demo, đo chi phí
 train:
-  lr: null   # null = dò LR trên lr_grid (seed 11, dev nội bộ) khi chạy nli-sweep
+  lr: 1.0e-4   # dò trên 20k mẫu MNLI, 1 epoch: 1e-4 tốt nhất (results/lr_search/fnet_mnli.csv)
   lr_grid: [2.0e-5, 5.0e-5, 1.0e-4]
   batch_size: 32         # batch hiệu dụng
   grad_accum: 2          # per-device batch = batch_size / grad_accum

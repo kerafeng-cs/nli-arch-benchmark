@@ -1,0 +1,5 @@
+﻿set,both_right,only_bert_right,only_fnet_right,both_wrong,same_pred_pct
+RTE,126,64,28,59,66.79
+QNLI,4366,613,203,281,85.06
+MNLI-m,6996,1262,525,1032,79.96
+MNLI-mm,7013,1310,522,987,79.62

@@ -28,6 +28,7 @@ nli-train = "nli_bench.train:main"
 nli-sweep = "nli_bench.sweep:main"
 nli-cost = "nli_bench.cost:main"
 nli-analyze = "nli_bench.analyze:main"
+nli-error-report = "nli_bench.error_report:main"
 nli-demo = "nli_bench.demo:main"
 
 [build-system]
