@@ -2,6 +2,32 @@
 
 Reproduce và so sánh ba kiến trúc encoder cho bài toán suy luận ngôn ngữ tự nhiên (NLI): **DeBERTa-base**, **FNet-base**, **MoEBERT**, cùng baseline **BERT-base**, trên **RTE**, **QNLI** và **MNLI** (GLUE). Mọi mô hình dùng chung một cách chia dữ liệu, một độ đo (accuracy), một GPU và một pipeline. Repo đo cả accuracy, chi phí tính toán và phân tích lỗi.
 
+## Kết quả
+
+Accuracy (%) trên validation chính thức của GLUE; RTE trung bình ± độ lệch chuẩn qua 5 seed, QNLI qua 3 seed, MNLI 1 seed (11). Nguồn: [results/main_table.md](results/main_table.md), so với số công bố trong paper: [results/reproduce_table.md](results/reproduce_table.md).
+
+| Mô hình | RTE | QNLI | MNLI-m | MNLI-mm |
+| --- | --- | --- | --- | --- |
+| BERT-base | 70.11 ± 3.37 | 91.27 ± 0.14 | 84.14 | 84.65 |
+| DeBERTa-base | **73.65 ± 5.31** | **93.34 ± 0.13** | **88.47** | **88.44** |
+| FNet-base | 54.87 ± 5.16 | 83.18 ± 0.60 | 76.63 | 76.64 |
+| MoEBERT | 65.42 ± 0.30 | 90.96 ± 0.11 | 84.03 | 84.38 |
+
+Chi phí đo trên cùng một GPU Tesla T4, dùng checkpoint MNLI seed 11. Bảng đầy đủ: [results/cost_table.md](results/cost_table.md).
+
+| Mô hình | Tham số (M) | Tham số / token (M) | GFLOPs @128 | Thời gian train MNLI (phút) | Thông lượng GPU @128 (mẫu/s) | Độ trễ CPU (ms/mẫu) |
+| --- | --- | --- | --- | --- | --- | --- |
+| BERT-base | 109.5 | 109.5 | 22.35 | 81.7 | 525.3 | 146.4 |
+| DeBERTa-base | 139.2 | 139.2 | 30.80 | 148.5 | 312.0 | 211.6 |
+| FNet-base | 82.9 | 82.9 | 14.75 | 560.0 | 339.0 | 101.2 |
+| MoEBERT | 109.5 | 67.0 | 11.48 | 166.4 (271.7 tính cả teacher + importance) | 794.3 | 122.0 |
+
+FNet train MNLI lâu vì mọi câu được pad cố định 512 token (xem Ghi chú kỹ thuật).
+
+![Accuracy MNLI-m theo chi phí suy luận](results/tradeoff.png)
+
+Phân tích lỗi trên MNLI dev-matched (theo phủ định, trùng từ vựng, độ dài, thể loại văn bản, ma trận nhầm lẫn, mức đồng thuận giữa các mô hình): [results/error/](results/error/). Báo cáo lỗi riêng cho FNet trên cả 3 task: [results/error_report/fnet/report.md](results/error_report/fnet/report.md). Kết quả từng lần chạy (metrics, config, môi trường, dự đoán): [runs/](runs/).
+
 ## Cấu trúc
 
 ```
